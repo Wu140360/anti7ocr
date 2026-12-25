@@ -138,6 +138,7 @@ docker compose exec anti7ocr anti7ocr generate --text "测试" --seed 7 --output
 5. **Unicode NFC**：CJK 与 ASCII（本项目目标域）下为恒等变换；未内置完整 Unicode 合成表，含组合音标的文本不做完整规范化。
 6. **默认字体**：随包提供 `wqy-microhei.ttc`，替代 Pillow `ImageFont.load_default()`；可用 `font.paths` / `font.directories` 覆盖。
 7. **evaluate 回调**：Python 的 `evaluate_callback` 改为 `evaluate_backend` 配置钩子，在 `evaluate` stage 写入 `metadata.evaluation`。
+8. **简体中文文案**：文档、Web UI、部署脚本提示与提交信息统一为简体中文。`configs/*.yaml` 与源码中的 `closed_structure_chars`（"口日目田國囗回園圖器品問間門閩"）是封闭结构字符集，属于功能数据而非文案，保留原字形以维持与原版等价。
 
 ---
 
