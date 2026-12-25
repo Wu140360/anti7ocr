@@ -1,0 +1,11 @@
+outputs/
+tests/
+docs/
+scripts/
+*.o
+anti7ocr
+.env
+.git
+.gitignore
+src_read/
+*.zip

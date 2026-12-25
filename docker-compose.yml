@@ -1,0 +1,37 @@
+services:
+  anti7ocr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anti7ocr:cpp17-0.1.0
+    container_name: anti7ocr
+    ports:
+      - "${ANTI7OCR_PORT:-8080}:8080"
+    environment:
+      ANTI7OCR_ROOT: /app
+      ANTI7OCR_TESSERACT_LANG: "${ANTI7OCR_TESSERACT_LANG:-chi_tra+eng}"
+      # Optional: point at any HTTP OCR service returning {"text": "..."} or {"results":[{"text":...}]}
+      CNOCR_ENDPOINT: "${CNOCR_ENDPOINT:-http://127.0.0.1:8080/ocr}"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./configs:/app/configs:ro
+    healthcheck:
+      test: ["CMD", "/app/anti7ocr", "preset", "list"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional OCR evaluation sidecar. Not started by default.
+  # Enable with: docker compose --profile ocr up -d
+  # cnocr:
+  #   profiles: ["ocr"]
+  #   image: python:3.11-slim
+  #   command: >
+  #     sh -c "pip install --no-cache-dir cnocr flask &&
+  #            python -c '...'"
+  #   ports:
+  #     - "8081:8080"
